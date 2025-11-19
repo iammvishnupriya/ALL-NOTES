@@ -1,0 +1,2219 @@
+Java Notes — Natural Spoken Style
+1. What is Java?
+
+Java is a high-level and object-oriented programming language.
+It’s secure, portable, and easy to use.
+It was developed by Sun Microsystems in 1995.
+The best part is that Java is platform independent, meaning you can write code once and run it anywhere.
+
+2. What are the main features of Java?
+
+Java has a lot of strong features:
+
+It’s simple and easy to learn
+
+It’s object-oriented
+
+It’s platform-independent
+
+It’s secure because it doesn’t use pointers directly
+
+It’s robust since it handles errors and manages memory automatically
+
+It supports multithreading, so multiple tasks can run at the same time
+
+3. What are the different editions or flavours of Java?
+
+Java is divided into three main editions:
+
+Java SE (Standard Edition): Used for desktop or server applications
+
+Java EE (Enterprise Edition): Used for web-based enterprise apps
+
+Java ME (Micro Edition): Used for mobile or embedded systems
+
+4. How is Java different from C++?
+
+There are a few key differences:
+Java is platform-independent, while C++ is platform-dependent.
+Java doesn’t support pointers, and it doesn’t allow multiple inheritance, which makes it more secure.
+C++ allows these features but is less secure and requires manual memory handling.
+In Java, memory is automatically managed by the JVM.
+
+5. What is JVM, JRE, and JDK?
+
+JVM stands for Java Virtual Machine. It’s what actually runs the Java bytecode.
+
+JRE is the Java Runtime Environment. It includes the JVM and libraries needed to run Java programs.
+
+JDK means Java Development Kit. It has everything from JRE plus tools for development, like the compiler.
+
+So, in short:
+JDK = JRE + Development tools
+JRE = JVM + Libraries
+
+6. What are the data types in Java?
+
+Java supports two main kinds of data types:
+
+Primitive types – like int, float, double, char, boolean, etc.
+
+Non-primitive types – like String, Array, Class, and Interface.
+
+Primitive types store actual values,
+whereas non-primitive types store references.
+
+7. What are the different types of variables?
+
+Java has three main types of variables:
+
+Local variables – declared inside a method and used only within it.
+
+Instance variables – declared inside a class but outside any method, belong to an object.
+
+Static variables – belong to the class itself and shared among all objects.
+
+| Feature        | Instance Variable        | Static Variable                   |
+| -------------- | ------------------------ | --------------------------------- |
+| Memory         | Each object gets its own | Only one copy for the whole class |
+| Belongs to     | Object                   | Class                             |
+| Access         | objectName.variable      | ClassName.variable                |
+| Changes affect | Only that object         | All objects                       |
+
+
+8. What are operators in Java?
+
+Operators are symbols that perform specific actions on data.
+Some examples are:
+
+Arithmetic operators: +, -, *, /, %
+
+Assignment operators: =, +=, -=, *=, /=
+
+Relational operators: ==, !=, >, <, >=, <=
+
+Logical operators: &&, ||, !
+
+Unary operators: ++, --, +, -
+
+Bitwise operators: &, |, ^, ~, <<, >>
+
+9. What are control statements?
+
+Control statements help manage how the program executes.
+They are of three types:
+
+Decision making: if, else if, else, switch
+
+Looping: for, while, do-while
+
+Jump statements: break, continue, return
+
+These help us control the flow of the program logically.
+
+10. What are the different ways to create an object in Java?
+
+There are five common ways:
+
+Using the new keyword 👈Student s1 = new Student(); // 👈 object created using new keyword(It directly calls the constructor of a class.)
+
+Using newInstance() method 👈Student s2 = Student.class.newInstance();  //This method creates an object at runtime using reflection. Frameworks like Spring, Hibernate use this to create objects dynamically without new
+
+Using the clone() method 👈 Creates a copy of an existing object (a duplicate). When to use: When you need an exact copy of an object (Prototype pattern).
+
+Through deserialization 👈 In file storage, network communication, or caching systems.
+
+Using a factory method 👈 Student s4 = Student.createStudent();//(Object created through a method that returns an instance of a class(createStudent()// 👈 factory method).)In design patterns (Factory Pattern, Singleton Pattern) where object creation logic is controlled. 
+
+| Method                | Description                        | When Used              |
+| --------------------- | ---------------------------------- | ---------------------- |
+| `new`                 | Standard object creation           | Everyday code          |
+| `Class.newInstance()` | Reflection-based creation          | Frameworks like Spring |
+| `clone()`             | Duplicate existing object          | Prototype pattern      |
+| Deserialization       | Re-create object from file/network | Persistence, caching   |
+| Factory Method        | Created via static method          | Design patterns        |
+
+
+11. What is a Class in Java?
+
+A class is like a blueprint or template that defines how objects are created.(for creating objects.)
+It contains variables (to store data) and methods (to define behavior).
+You can think of a class as a plan, and objects are the actual buildings made from that plan.
+
+12. What is an Object?
+
+An object is a real instance of a class — it’s the actual thing created in memory using the new keyword.
+It represents a real-world entity that has both state (data) and behavior (actions).
+
+13. What is an Instance?
+
+An instance simply means one specific object of a class.
+Each instance has its own copy of class variables and methods.
+
+14. What is a Constructor?
+
+A constructor is a special block used to initialize objects when they are created.
+It has the same name as the class, and it doesn’t have a return type.
+It’s called automatically when an object is made.
+
+Example:
+
+class Student {
+   Student() {
+       System.out.println("Constructor called");
+   }
+}
+
+15. What are the Types of Constructors?
+
+There are two types:
+
+Default Constructor – takes no parameters and provides default values.
+
+Parameterized Constructor – takes parameters to set custom values for each object.
+
+16. What is the Difference Between Method and Constructor?
+| Feature     | Method                    | Constructor                          |
+| ----------- | ------------------------- | ------------------------------------ |
+| Name        | Can be anything           | Must be same as class name           |
+| Return Type | Has a return type         | No return type                       |
+| Called      | Manually by object        | Automatically when object is created |
+| Purpose     | Defines behavior or logic | Initializes object                   |
+17. What is Constructor Chaining?
+
+Constructor chaining means calling one constructor from another constructor within the same class or from a parent class.
+It helps to reuse initialization code and avoid duplication.
+
+To call another constructor in the same class → use this()
+
+To call a parent constructor → use super()
+
+18. What is Constructor Overloading?
+
+It means having multiple constructors in the same class with different parameter lists.
+It allows you to create objects in different ways depending on what data you pass.
+
+Example:
+
+class Student {
+   Student() {}
+   Student(String name) {}
+   Student(String name, int age) {}
+}
+
+19. What is a Copy Constructor?
+
+A copy constructor creates a new object by copying values from another existing object.
+Java doesn’t have a built-in copy constructor, but you can create one manually.
+
+Example:
+
+Student(Student s) {
+   this.name = s.name;
+   this.age = s.age;
+}
+
+20. What is the Difference Between Deep Copy and Shallow Copy?
+
+Shallow Copy: Copies only object references (changes in one affect the other).
+
+Deep Copy: Copies all the data and creates a completely new object (independent copy).
+
+21. What is a Package in Java?
+
+A package is a way to group related classes and interfaces together.
+It helps with code organization, reusability, and avoiding naming conflicts.
+
+22. What is OOP (Object-Oriented Programming)?
+
+OOP is a programming paradigm that focuses on objects rather than functions.
+It helps organize and design software more naturally — just like real-world objects.
+
+Main goals:
+
+Reusability – reuse code easily
+
+Modularity – organize code properly
+
+Maintainability – easy to update or fix
+
+Extensibility – easy to add new features
+
+23. What are the 4 Pillars of OOP?
+
+Inheritance – acquiring properties from another class.
+
+Polymorphism – same action behaving differently (method overloading/overriding).
+
+Encapsulation – hiding internal data using private variables and public methods.
+
+Abstraction – showing only necessary details and hiding background complexity.
+
+24. What is Inheritance in Java?
+
+Inheritance is a parent-child relationship between classes where a child (subclass) acquires the properties and behavior of a parent (superclass).
+👉 It promotes code reusability and method overriding.
+We use the extends keyword to achieve inheritance.
+
+Example:
+
+class Parent {}
+class Child extends Parent {}
+
+25. Why do we use Inheritance?
+
+We use inheritance to:
+
+Reuse existing code instead of rewriting it.
+
+Add new features to existing classes easily.
+
+Achieve runtime polymorphism (through method overriding).
+
+Improve maintainability and scalability.
+
+26. What are the different Types of Inheritance in Java?
+
+Single Inheritance → One class inherits from another.
+(Example: class B extends A)
+
+Multilevel Inheritance → A class inherits from another class, which itself inherits from a parent.
+(Example: A → B → C)
+
+Hierarchical Inheritance → Multiple classes inherit from one parent class.
+(Example: A → B, A → C)
+
+Hybrid Inheritance → Combination of two or more types (not directly supported in Java due to ambiguity).
+
+Multiple Inheritance → One class inherits from more than one class — not supported in Java (but can be achieved using interfaces).
+
+27. Example to Explain Multilevel Inheritance
+
+Code Example:
+
+class Student {
+    int regNo;
+    void getNo(int n) { regNo = n; }
+    void putNo() { System.out.println("Reg No: " + regNo); }
+}
+
+class Marks extends Student {
+    float marks;
+    void getMarks(float m) { marks = m; }
+    void putMarks() { System.out.println("Marks: " + marks); }
+}
+
+class Sports extends Marks {
+    float score;
+    void getScore(float s) { score = s; }
+    void putScore() { System.out.println("Score: " + score); }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Sports ob = new Sports();
+        ob.getNo(112);
+        ob.putNo();
+        ob.getMarks(78.6f);
+        ob.putMarks();
+        ob.getScore(68.7f);
+        ob.putScore();
+    }
+}
+
+
+Explanation (talk style):
+Here, Sports inherits from Marks, and Marks inherits from Student.
+So Sports indirectly gets both regNo and marks from the upper classes — showing Multilevel Inheritance.
+
+28. What is the role of the extends keyword?
+
+The extends keyword is used by a subclass to inherit fields and methods from a parent class.
+👉 It helps in reusing code and allows method overriding for polymorphism.
+
+29. What are the key advantages of using Inheritance?
+
+Reusability: Use existing code in new classes.
+
+Maintainability: Easy to update code in one place.
+
+Extensibility: Add new features easily.
+
+Polymorphism: Enables dynamic behavior through overriding.
+
+30. What are the limitations of Inheritance?
+
+Tight coupling between parent and child.
+
+Changes in base class can affect derived classes.
+
+Complex debugging if hierarchy becomes too deep.
+
+Multiple inheritance is not supported directly (only via interfaces).
+
+31. What is the super keyword in Java?
+
+super refers to the immediate parent class object.
+It is used to:
+
+Call the parent class constructor,
+
+Access parent class variables,
+
+Call parent class methods (when overridden).
+
+Example:
+
+super();       // calls parent constructor
+super.method(); // calls parent method
+
+32. What is the volatile keyword in Java?
+
+The volatile keyword tells the JVM that a variable’s value can be changed by multiple threads.
+It ensures that all threads see the most updated value of the variable.
+
+In short:
+👉 Used for thread safety and visibility of shared data across threads.
+
+33. Can you explain with an example when to use volatile?
+
+Suppose multiple threads are updating a shared flag variable.
+If you don’t use volatile, one thread’s update might not be visible to others due to caching.
+
+Example:
+
+volatile boolean isActive = true;
+
+
+Now all threads will see the latest value of isActive.
+
+34. What is Hierarchical Inheritance?
+
+Hierarchical inheritance means multiple child classes inherit from a single parent class.
+
+In simple words:
+→ One parent, many children.
+
+Diagram Example:
+
+        Student
+       /   |   \
+ Science  Commerce  Arts
+
+
+Code Example:
+
+class Student {
+    public void one() {
+        System.out.println("Student method called");
+    }
+}
+
+class Science extends Student {
+    public void sci() {
+        System.out.println("Science method called");
+    }
+}
+
+class Commerce extends Student {
+    public void com() {
+        System.out.println("Commerce method called");
+    }
+}
+
+class Arts extends Student {
+    public void art() {
+        System.out.println("Arts method called");
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Science ob1 = new Science();
+        Commerce ob2 = new Commerce();
+        Arts ob3 = new Arts();
+
+        ob1.sci();
+        ob2.com();
+        ob3.art();
+    }
+}
+
+
+Explanation (talk style):
+Here, all three — Science, Commerce, and Arts — inherit from Student.
+So each child class has access to the Student class methods.
+👉 This is Hierarchical Inheritance — one base, many derived classes.
+
+35. What is Hybrid Inheritance?
+
+Hybrid inheritance is a combination of two or more types of inheritance (like multilevel + hierarchical).
+But Java does not directly support hybrid inheritance through classes — only through interfaces.
+
+Example (Concept):
+
+Multilevel + Hierarchical = Hybrid
+
+
+Example Code (via Interface):
+
+interface A { void show(); }
+interface B extends A { void display(); }
+
+class C implements B {
+    public void show() { System.out.println("Show from A"); }
+    public void display() { System.out.println("Display from B"); }
+}
+
+
+👉 Hybrid is possible only through interfaces to avoid ambiguity.
+
+36. What is Multiple Inheritance?
+
+Multiple inheritance means a class inherits from more than one parent class.
+
+Example (concept):
+
+class A { void show() { System.out.println("A"); } }
+class B { void show() { System.out.println("B"); } }
+class C extends A, B { } // ❌ Not allowed in Java
+
+37. Why Multiple Inheritance is not supported in Java?
+
+Java does not support multiple inheritance using classes because it leads to ambiguity —
+the Diamond Problem.
+
+Example:
+
+class A {
+    void show() { System.out.println("A"); }
+}
+
+class B {
+    void show() { System.out.println("B"); }
+}
+
+// ❌ If class C extends both A and B,
+// it doesn't know which 'show()' to call.
+
+
+👉 This confusion is called ambiguity problem.
+That’s why Java avoids multiple inheritance with classes —
+but supports it using interfaces, since interfaces don’t have method implementation conflicts.
+
+38. What is Ambiguity in Inheritance?
+
+Ambiguity occurs when two or more parent classes have methods with the same name,
+and the child class doesn’t know which one to use.
+
+That’s the Diamond Problem in multiple inheritance.
+✅ Quick Recap:
+| Type of Inheritance | Description                                         | Example Keyword                     |
+| ------------------- | --------------------------------------------------- | ----------------------------------- |
+| Single              | One class inherits from another                     | `extends`                           |
+| Multilevel          | Chain of inheritance                                | `A → B → C`                         |
+| Hierarchical        | One parent, many children                           | `Student → Science, Commerce, Arts` |
+| Multiple            | One child, many parents (❌ Not supported via class) | Use `interface`                     |
+| Hybrid              | Mix of two or more types                            | Supported via `interface`           |
+
+39. What is the Diamond Problem?
+
+The Diamond Problem is a special case of ambiguity in multiple inheritance.
+
+Structure Example:
+     A
+    / \
+   B   C
+    \ /
+     D
+
+Explanation (talk style):
+Let’s say class B and class C both inherit from class A.
+Now class D inherits from both B and C.
+👉 The problem is: if both B and C have a method from A, Java won’t know which one D should use.
+That’s ambiguity, called the Diamond Problem.
+
+🧠 Solution:
+Java avoids this problem by not supporting multiple inheritance with classes.
+But — you can achieve it safely using interfaces.
+
+40. What is Polymorphism?
+
+Polymorphism = “Many forms”.
+It means a method or object behaves differently based on the situation.
+
+🗝️ Keyword: poly = many, morph = form.
+
+It allows one method name to perform different actions.
+
+Example in real life:
+A “woman” can be a daughter, mother, and employee — one person, multiple roles.
+That’s polymorphism.
+
+41. Types of Polymorphism
+
+Polymorphism is mainly of two types:
+| Type         | When it happens     | Example                | Keyword       |
+| ------------ | ------------------- | ---------------------- | ------------- |
+| Compile-time | Checked by compiler | **Method Overloading** | Early Binding |
+| Run-time     | Checked by JVM      | **Method Overriding**  | Late Binding  |
+
+A. Compile-time Polymorphism (Method Overloading)
+
+Definition:
+Same method name, but different parameters (number, type, or order).
+
+👉 The decision which method to call is made at compile-time.
+
+Example:
+
+class Demo {
+    void show(int a) { System.out.println("int"); }
+    void show(double b) { System.out.println("double"); }
+}
+
+
+📌 Handled by compiler.
+
+B. Run-time Polymorphism (Method Overriding)
+
+Definition:
+When two different classes have the same method name and parameters,
+but different implementations.
+
+👉 Decision is made at runtime — handled by JVM.
+
+Example:
+
+class Parent {
+    void show() { System.out.println("Parent"); }
+}
+class Child extends Parent {
+    void show() { System.out.println("Child"); }
+}
+
+
+✅ You cannot override private, static, or final methods.
+Because they are bound at compile time.
+
+42. Can the main() method be overloaded or overridden?
+
+Overloaded: ✅ Yes, you can overload main() (change parameter type).
+
+Overridden: ❌ No, because it is static — belongs to the class, not the object.
+
+43. Can static methods be overloaded?
+
+✅ Yes, static methods can be overloaded (different parameter list).
+❌ No, static methods cannot be overridden because they belong to the class.
+
+44. What is an Abstract Concept in Java?
+
+Abstract means — hiding the implementation details and showing only the functionality.
+
+Real-life example:
+When you drive a car —
+you press the accelerator, but you don’t see how the engine works.
+That’s abstraction.
+
+45. How can we achieve Abstraction in Java?
+
+There are two ways to achieve abstraction:
+
+Abstract Classes
+
+Interfaces
+
+46. Abstract Class
+
+Can have both abstract and concrete (normal) methods.
+
+Can have instance variables.
+
+Can have public, private, protected methods.
+
+Provides partial abstraction (not 100%).
+
+Example:
+
+abstract class Vehicle {
+    abstract void start(); // abstract method
+    void stop() { System.out.println("Stop"); } // concrete method
+}
+
+47. Interface
+
+Contains only abstract methods (till Java 7).
+
+From Java 8 → can have default and static methods.
+
+All variables are public static final by default.
+->In interfaces, if you write:
+->int x = 10;
+->Java automatically treats it as:
+->public static final int x = 10;
+
+All methods are public by default.
+
+Provides 100% abstraction.
+
+Example:
+
+interface Vehicle {
+    void start();
+}
+
+48. Difference between Abstract Class and Interface
+| Feature          | Abstract Class                            | Interface                           |
+| ---------------- | ----------------------------------------- | ----------------------------------- |
+| Methods          | Can have both abstract & concrete methods | Only abstract methods (till Java 7) |
+| Variables        | Can have instance variables               | Only static final variables         |
+| Access Modifiers | Can be public, private, protected         | Always public by default            |
+| Abstraction      | Partial                                   | 100%                                |
+| Keyword          | `abstract`                                | `interface`                         |
+
+49. What is a Functional Interface?
+
+A Functional Interface is an interface with only one abstract method.
+It can have any number of default or static methods.
+
+Example:
+
+@FunctionalInterface
+interface Car {
+    void drive();
+}
+
+50. What is a Marker Interface?
+
+A Marker Interface is an interface with no methods or fields.
+It simply marks a class for special behavior by JVM.
+
+Examples:
+Serializable, Cloneable, Remote.
+✅ Recap (Quick Keywords):
+
+| Topic                | Keyword               | Meaning                 |
+| -------------------- | --------------------- | ----------------------- |
+| Diamond Problem      | Ambiguity             | Solved using Interface  |
+| Polymorphism         | Many forms            | Overloading, Overriding |
+| Compile-time Poly    | Early binding         | Handled by compiler     |
+| Run-time Poly        | Late binding          | Handled by JVM          |
+| Abstract             | Hiding implementation | show only functionality |
+| Interface            | 100% abstract         | all methods public      |
+| Functional Interface | @FunctionalInterface  | One abstract method     |
+| Marker Interface     | No methods            | Just a tag              |
+
+51. What is Encapsulation?
+
+Simple spoken explanation:
+Encapsulation means wrapping data + methods together inside one unit (class).
+You hide the internal details and expose only what is needed.
+
+Real life example (talk-style):
+Think of an ATM machine.
+You insert the card, enter PIN, withdraw cash —
+but you don’t see how the balance is calculated or how the PIN is verified.
+That internal logic is hidden.
+
+👉 This hiding of data is Encapsulation.
+
+Implementation keyword:
+
+Use private variables
+
+Use public getters & setters
+
+📌 Keyword summary:
+Data hiding, Security, Private + Getter/Setter.
+
+52. What are Access Modifiers?
+
+Access Modifiers decide who can access a class, method, or variable.
+
+Public
+
+accessible everywhere
+👍 widest visibility
+
+Private
+
+accessible only inside the same class
+👍 used for encapsulation
+
+Protected
+
+accessible in same package
+
+and in child class (subclass) even if in different package
+
+Default (no modifier)
+
+accessible within same package only
+👎 Not outside package
+👍 Package-private
+
+📌 Keyword summary:
+public > protected > default > private
+
+53. static keyword
+
+Static = belongs to class, not object
+
+Spoken explanation:
+
+When a variable or method is static, you don’t need an object to access it.
+It is shared across all objects → memory efficient.
+
+Static can be applied to:
+
+Variable (class variable)
+
+Method (class method)
+
+Block (runs before main)
+
+Static variable
+
+Common property shared by all objects.
+Example: schoolName, companyName.
+
+Static method
+
+You can call directly using class name.
+Example: Math.max().
+
+Static block
+
+Executes before main(), used for initialization.
+
+Important points:
+
+❌ static methods cannot access non-static variables
+❌ cannot use this in static context
+✔ static methods can be overloaded
+❌ static methods cannot be overridden
+
+📌 Keyword summary:
+class-level, shared memory, no object needed, static block, static does not allow this.
+
+54. this keyword
+Simple meaning:
+
+this refers to the current object.
+
+Uses of this:
+
+To access current class variables
+
+this.name = name;
+
+
+To call another method of same class
+
+this.show();
+
+
+To call another constructor in same class → constructor chaining
+
+this(10);
+
+
+📌 Keyword summary:
+current object, constructor chaining, current instance.
+
+55. super keyword
+Simple meaning:
+
+super refers to the parent class.
+
+Uses of super:
+
+Access parent class variable
+
+super.name;
+
+
+Call parent class method
+
+super.display();
+
+
+Call parent class constructor
+This must be first line inside child constructor.
+
+super();
+
+
+📌 Keyword summary:
+parent object, parent constructor, method overriding.
+
+56. final keyword
+
+final means cannot change.
+
+final variable
+
+Constant — value cannot be changed.
+
+final int x = 10;
+
+final method
+
+Cannot be overridden by child class.
+
+final class
+
+Cannot be extended.
+Example: String class.
+
+📌 Keyword summary:
+constant, no override, no extend, immutability
+
+57. Relationship between static, this, super, final
+
+| Keyword | Use             | Interview Phrase       |
+| ------- | --------------- | ---------------------- |
+| static  | class level     | memory-saving          |
+| this    | current object  | constructor chaining   |
+| super   | parent object   | access parent features |
+| final   | stopping change | prevent modification   |
+58. Where is static used in real-time?
+
+Utility classes (Helper, Math)
+
+Constants (PI, MAX_VALUE)
+
+Database connection pools
+
+Logger instances (Log4j)
+
+Shared counters
+
+🔥 Interview Quick Answers (Talkable Style)
+Encapsulation (talk-style)
+
+“Encapsulation means protecting data by keeping variables private and exposing only required methods. Just like an ATM hides internal logic.”
+
+Access Modifiers
+
+“They control who can access what. Public → everywhere, Private → inside class only.”
+
+Static
+
+“Static belongs to class, not object. It is used for memory optimization.”
+
+this
+
+“this refers to the current object, mainly used to differentiate instance variables.”
+
+super
+
+“super is used to access parent features.”
+
+final
+
+“final means fixed — you can’t override, extend, or modify.”
+
+59. Static vs Instance
+Static
+
+memory allocated with class
+
+accessed directly using class name
+
+value is common for all objects
+(shared value)
+
+Instance
+
+memory allocated separately for each object
+
+accessed using object
+
+value is different for each object
+
+60. What is Exception Handling?
+
+Mechanism to handle runtime errors
+without breaking normal flow.
+
+61. What is an Exception?
+
+Unexpected event that occurs during program execution
+and disturbs normal flow.
+
+62. Types of Exceptions
+
+Checked
+
+Unchecked (Runtime)
+
+63. What are Checked Exceptions?
+
+Occur at compile time
+
+Must be handled using try/catch or throws
+
+Examples:
+
+IOException
+
+SQLException
+
+FileNotFoundException
+
+ClassNotFoundException
+
+64. What are Unchecked Exceptions? (Runtime Exceptions)
+
+Occur at runtime
+
+JVM throws them
+
+Examples:
+
+NullPointerException
+
+ArithmeticException
+
+ArrayIndexOutOfBoundsException
+
+65. What is an Error?
+
+Caused by system failure, not program
+
+Usually cannot be recovered
+
+Examples:
+
+OutOfMemoryError → JVM memory finished
+
+StackOverflowError → too many method calls
+
+VirtualMachineError
+
+65. Error vs Exception
+
+Exception → caused by bad input or logic → can recover.
+
+Error → caused by system failure → cannot recover.
+
+Examples of Errors:
+
+OutOfMemoryError
+
+StackOverflowError
+
+VirtualMachineError
+
+66. Explain try, catch, finally
+try
+
+contains code that may throw exception
+
+catch
+
+handles exception if it occurs
+
+finally
+
+always executes, even if exception occurs
+(used for cleanup)
+
+67. throw vs throws
+throw
+
+used to manually throw one exception
+
+throws
+
+used in method signature
+
+declares multiple exceptions
+
+68. Can we handle multiple exceptions?
+
+Yes.
+We can use multiple catch blocks.
+One try block can have many catch blocks.
+Each catch handles a different exception type.
+JVM checks catches top to bottom → first match wins.
+Important: Put small (child) exceptions first, big (parent) later.
+
+69. Can we use one catch block for multiple exceptions?
+
+Yes.
+Since Java 7, we can use | operator.
+Use | pipe operator inside a single catch.
+Cleaner code, less repetition.
+Example: catch(IOException | SQLException e)
+
+70. What is try-with-resources?
+
+A try block that closes resources automatically.
+
+No need to write finally for closing.
+
+Works only with classes that implement AutoCloseable.
+
+Examples: FileInputStream, BufferedReader, Connection, etc.
+
+71. What is Multithreading?
+
+Multithreading means running multiple threads inside a single process.
+It helps the application perform many tasks at the same time using the same memory space.
+
+72. What is Multiprocessing?
+
+Multiprocessing means running multiple processes independently.
+Each process has its own memory, so they don't affect each other.
+
+73. What is Multitasking?
+
+Multitasking means the system can execute multiple tasks simultaneously.
+It has two types:
+
+Process-based – each task runs in a separate process with separate memory
+
+Thread-based – multiple tasks run using shared memory within the same process
+
+74. What is the Thread class?
+
+The Thread class provides constructors and methods to create and manage threads.
+You create a thread either by:
+
+Extending the Thread class, or
+
+Implementing the Runnable interface
+
+75. Explain Runnable vs Thread.
+
+Runnable → interface, allows multiple inheritance, recommended for real projects
+
+Thread → concrete class, extends directly
+Runnable is preferred because it keeps your class free to extend other classes.
+
+76. Runnable vs Callable.
+
+Runnable → no return value, cannot throw checked exceptions
+
+Callable → returns a value, can throw checked exceptions
+Callable is often used when you want a result from the background task.
+
+77. Explain Thread Life Cycle.
+
+A thread goes through these stages:
+
+New – thread is created
+
+Runnable – thread is ready to run
+
+Running – thread is currently executing
+
+Blocked/Waiting – thread is paused
+
+Terminated – thread has finished execution
+
+78. What is a Thread Scheduler?
+
+The thread scheduler decides which thread should run next.
+It makes scheduling decisions based on thread state and priority.
+
+79. What is Thread Priority?
+
+Thread priority helps the JVM decide which thread should get more CPU time.
+Priority range is 1 to 10.
+
+Types:
+
+MAX_PRIORITY = 10
+
+NORM_PRIORITY = 5
+
+MIN_PRIORITY = 1
+
+If you set priority too high or invalid, it causes IllegalArgumentException.
+
+80. How do you set thread priority?
+
+We use:
+
+setPriority(int priority)
+
+getPriority()
+
+Example: thread.setPriority(7);
+
+81. What are Thread Control Methods?
+
+Thread control methods help manage how a thread behaves:
+
+sleep() – pauses the thread for a specific time
+
+join() – makes one thread wait until another thread finishes
+
+yield() – temporarily stops the current thread to allow others to run
+
+isAlive() – checks if a thread is still running
+
+82. What is Synchronisation? Why do we need it?
+
+Synchronisation prevents race conditions when multiple threads access shared data.
+It ensures that only one thread enters the critical section at a time.
+
+Purpose:
+To avoid inconsistent data — example: Ticket Booking System.
+
+83. Synchronized Method vs Synchronized Block
+
+Synchronized Method → locks the entire method, heavier
+
+Synchronized Block → locks only a portion of code, more efficient
+
+84. What is Volatile Keyword?
+
+volatile ensures that a variable is always read from the main memory, not from CPU cache.
+It gives better visibility between threads.
+
+85. What is Dynamic Method Dispatch?
+
+Dynamic method dispatch means that the method call is resolved at runtime based on the object, not the reference type.
+This enables runtime polymorphism.
+
+86. Lambda Expression (Java 8)
+
+Lambda expressions allow writing short, compact functions without creating separate classes.
+
+Syntax:
+(parameters) -> { code }
+
+Used mainly for functional programming and cleaner code.
+
+87. What is Stream API?
+
+Stream API provides a way to process collections in a functional style.
+
+Common operations:
+
+filter() – picks selected elements
+
+map() – transforms data
+
+sorted() – sorts elements
+
+collect() – collects the results into a list or other structure
+
+forEach() – loops through each item
+
+88. What is File Handling in Java?
+
+File handling is reading and writing files using
+java.io and java.nio packages.
+
+89. What is Serialization?
+
+Serialization means converting a Java object into a byte stream so it can be saved or transferred.
+
+Deserialization means converting the byte stream back into an object.
+
+90. Explain Java 8 Features.
+
+Important Java 8 features include:
+
+Lambda Expressions
+
+Stream API
+
+Functional Interface
+
+Default and Static methods in Interface
+
+Method Reference
+
+Optional Class
+
+New Date & Time API
+
+91. What is Covariant Return Type?
+
+Covariant return type means a subclass can override a method and return a more specific type than the original method’s return type.
+
+92. What are Inter-thread Communication Methods?
+
+These methods help threads communicate safely:
+
+wait() – makes a thread go into waiting state
+
+notify() – wakes up one waiting thread
+
+notifyAll() – wakes up all waiting threads
+
+93. What is a String in Java?
+
+A String is a sequence of characters.
+
+Common methods:
+
+concat() → joins two strings
+
+equals() → compares values
+
+substring() → extracts part of a string
+
+length() → returns size
+
+replace()
+
+compareTo()
+
+split()
+
+94. What is SCP (String Constant Pool)?
+
+SCP is a special memory area in the heap where Java stores string literals.
+This helps with:
+
+memory efficiency
+
+security
+
+thread-safety
+
+better string management
+
+95. How do you create a String?
+
+Two ways:
+
+String literal → stored in SCP
+
+new keyword → stored in heap
+
+96. Difference between String, StringBuffer, and StringBuilder.
+Type	Mutability	Thread-safety	Performance
+String	Immutable	Thread-safe	Slow
+StringBuffer	Mutable	Thread-safe	Slow
+StringBuilder	Mutable	Not thread-safe	Fastest
+97. Types of Memory in JVM
+
+JVM has several memory areas:
+
+Heap – stores objects
+
+Stack – stores method calls & local variables
+
+Method Area – stores class metadata
+
+PC Register – holds address of currently executing instruction
+
+Native Method Stack – used for non-Java/native code
+
+98. Difference between final, finally, finalize.
+final
+
+Keyword
+
+Used to make variable constant, method non-overridable, class non-inheritable
+
+finally
+
+Block
+
+Always executes after try/catch
+
+Good for cleanup code
+
+finalize
+
+Called by garbage collector before object is removed
+
+Rarely used in modern Java
+
+99. What is Autoboxing and Unboxing?
+
+Autoboxing → primitive → wrapper automatically
+
+Unboxing → wrapper → primitive automatically
+
+100. Explain try-with-resources.
+
+It automatically closes resources like BufferedReader, FileReader, InputStream.
+
+Example idea:
+You do not need to write br.close() because Java closes it automatically.
+
+101. What is throw keyword used for?
+
+throw is used to create and throw an exception manually.
+
+Mostly used to throw runtime exceptions
+
+Can be used inside methods
+
+After throw, no statements can be written (it must be last)
+
+102. What is the Collection Framework?
+
+The Collection Framework is a set of classes and interfaces used to store, retrieve, and manipulate data efficiently.
+
+It provides a structured, reusable, and extensible way to handle collections of objects.
+
+103. What is a Collection?
+
+A Collection is a single unit that can store a group of objects of the same type.
+
+104. Explain the Collection Framework Hierarchy.
+
+Top-level interface is Iterable, then:
+
+Collection
+
+List → ArrayList, LinkedList, Vector, Stack
+
+Set → HashSet, LinkedHashSet
+
+SortedSet / NavigableSet → TreeSet
+
+Queue → PriorityQueue, ArrayDeque
+
+105. What is ArrayList?
+
+ArrayList is a growable array data structure.
+
+Main points:
+
+Follows insertion order
+
+Duplicates allowed
+
+Stores homogeneous types
+
+Can store multiple null values
+
+It is index-based, meaning fast access
+
+Backed by a growable array
+
+106. Difference between LinkedList and ArrayList.
+LinkedList
+
+Non-contiguous memory
+
+Best: insert & delete
+
+Worst: searching
+
+Internally: doubly linked list
+
+ArrayList
+
+Contiguous memory
+
+Best: searching
+
+Worst: insert & delete
+
+Internally: growable array
+
+107. What is Iterable?
+
+Iterable is the root interface in the Collection Framework.
+Any collection that can be looped using a for-each loop implements Iterable.
+
+Introduced in JDK 1.5.
+
+108. What is Iterator?
+
+Iterator is an interface used to traverse a collection one element at a time.
+
+It provides:
+
+hasNext()
+
+next()
+
+remove()
+
+It is unidirectional.
+
+109. Difference between Iterator and ListIterator.
+Iterator
+
+Used to iterate any collection.
+
+Methods: hasNext(), next()
+
+Works only in forward direction.
+
+ListIterator
+
+Works only with List implementations.
+
+Methods: hasNext(), next(), hasPrevious(), previous()
+
+Supports both forward and backward movement.
+
+110. What is Enumeration?
+
+Enumeration is a legacy iterator, used only for old collections like Vector.
+Methods:
+
+elements()
+
+hasMoreElements()
+
+nextElement()
+
+111. What is Vector?
+
+Vector is a legacy class that implements the List interface.
+
+Backed by a growable array
+
+Synchronized (thread-safe)
+
+Slower than ArrayList
+
+Added in JDK 1.0
+
+112. How does Vector iterate elements?
+
+Vector can iterate using Enumeration, not only Iterator.
+Enumeration is forward-only.
+
+113. What is Stack?
+
+Stack is a child class of Vector and follows the LIFO principle (Last In First Out).
+
+Key points:
+
+Indexed
+
+Duplicates allowed
+
+Multiple nulls allowed
+
+Does not follow sorting order
+
+114. Difference between List and Set.
+List
+
+Follows insertion order
+
+Allows duplicate values
+
+Allows multiple nulls
+
+Indexed-based
+
+Set
+
+Does not follow insertion order
+
+No duplicates
+
+Only one null allowed
+
+Not indexed
+
+115. What is HashSet?
+
+Talkable answer:
+A HashSet is a collection that stores elements using their hashcode, so it’s not ordered. It also doesn’t allow duplicates. Internally, it is backed by a HashMap.
+
+Keywords: not ordered, hashcode-based, no duplicates, backed by HashMap, no insertion order.
+
+116. Differences between HashSet and LinkedHashSet
+
+Talkable answer:
+A HashSet is faster but it doesn’t keep insertion order.
+A LinkedHashSet is built on top of HashSet but uses a linked list internally, so it preserves the order in which elements are added.
+
+Keywords:
+
+HashSet: hash table, no insertion order
+
+LinkedHashSet: hash table + linked list, maintains insertion order
+
+117. What is TreeSet?
+
+Talkable answer:
+A TreeSet stores elements in sorted order because it uses a balanced tree internally. It keeps elements unique and doesn’t allow null.
+
+Keywords: sorted order, balanced tree, unique elements, no null, no insertion order.
+
+118. What is HashMap?
+
+Talkable answer:
+A HashMap stores data in key–value pairs. It uses a hash table internally, so it’s fast. It doesn’t keep the insertion order. It allows duplicate values but not duplicate keys. By default, it’s non-synchronized.
+
+Keywords: hash table, key-value, no insertion order, duplicate values allowed, unique keys, non-synchronized.
+
+119. Why do we use EntrySet in HashMap?
+
+Talkable answer:
+We use entrySet() when we want to access both keys and values together. Each entry gives us the key and its value, so it’s easy to retrieve or iterate through them.
+
+Keywords: entrySet, key-value pair, easy iteration, retrieve both key & value.
+
+120. What is TreeMap?
+
+Talkable answer:
+A TreeMap is a map that stores keys in sorted order because it uses a Red-Black Tree internally. Keys must be homogeneous and cannot be null. Values can be duplicates.
+
+Keywords: sorted map, Red-Black Tree, no null key, homogeneous keys, duplicate values allowed.
+
+121. What is JDBC?
+
+Talkable answer:
+JDBC is an API that lets a Java program communicate with a database. It handles loading drivers, connecting to the DB, sending SQL queries, and processing results.
+
+Keywords: Java–DB communication, API, SQL operations, DB connectivity.
+
+122. Steps in JDBC
+
+Talkable answer:
+The JDBC flow is simple:
+
+Load the driver – Class.forName()
+
+Establish connection – using DriverManager.getConnection()
+
+Create statement – to send SQL
+
+Execute query – using executeQuery() or executeUpdate()
+
+Process the result – using ResultSet
+
+Close connection – clean up resources
+
+Keywords: driver load, getConnection, createStatement, ResultSet, executeQuery, close.
+
+123. What does DriverManager do?
+
+Talkable answer:
+DriverManager is responsible for establishing the connection to the database using the connection URL and credentials.
+
+Keywords: connection manager, getConnection(), DB link.
+
+124. What is Connection?
+
+Talkable answer:
+Connection represents the active session between the Java app and the database. All operations depend on this connection.
+
+Keywords: session, DB link, required for queries.
+
+125. What is Statement?
+
+Talkable answer:
+Statement is used to send SQL queries to the database. It works for basic static SQL.
+
+Keywords: send SQL, static queries, execute.
+
+126. What is ResultSet?
+
+Talkable answer:
+ResultSet holds the data returned from a SELECT query. We read it row by row using next().
+
+Keywords: query result, row-by-row, data extraction.
+
+127. Difference between executeQuery() and executeUpdate()
+
+Talkable answer:
+executeQuery() is used for SELECT statements and returns a ResultSet.
+executeUpdate() is for INSERT, UPDATE, DELETE, and returns the number of rows affected.
+
+Keywords: executeQuery = SELECT, executeUpdate = DML operations, ResultSet vs row count.
+
+128. Types of JDBC Drivers
+
+Talkable answer:
+There are four types of JDBC drivers.
+Type 1 uses the JDBC–ODBC bridge,
+Type 2 works through native APIs,
+Type 3 uses a middleware server,
+and Type 4 is the thin driver that talks directly to the database.
+
+Keywords: Type 1 – ODBC bridge, Type 2 – Native API, Type 3 – Middleware, Type 4 – Thin driver, direct DB communication.
+
+129. SQL Injection
+
+Talkable answer:
+SQL Injection happens when attackers inject malicious SQL into input fields. We avoid it by using PreparedStatement, because it treats inputs as data, not as executable code.
+
+Keywords: security issue, malicious SQL, prevent using PreparedStatement, parameterized queries.
+
+130. Statement vs PreparedStatement vs CallableStatement
+
+Talkable answer:
+A Statement is for simple static queries.
+A PreparedStatement is for dynamic or repeated queries and supports parameters.
+A CallableStatement is used to call stored procedures.
+
+Keywords: static queries, dynamic queries, parameterized, stored procedures.
+
+131. What is a Servlet?
+
+Talkable answer:
+A servlet is a server-side Java component used to build web applications. It runs inside a servlet container like Tomcat and handles HTTP requests and responses.
+
+Keywords: server-side, Java class, Apache Tomcat, HTTP request/response.
+
+132. Servlet Life Cycle
+
+Talkable answer:
+A servlet runs in three stages:
+init() is called once when the servlet is created,
+service() runs for every request,
+destroy() is called once before it is removed.
+
+Keywords: init once, service per request, destroy once at shutdown.
+
+133. Important Servlet Classes
+
+Talkable answer:
+HttpServlet is the base class for HTTP servlets.
+HttpServletRequest represents the client request.
+HttpServletResponse is what we send back.
+ServletConfig holds servlet-level config.
+ServletContext holds application-wide data.
+
+Keywords: HttpServlet, request object, response object, config, context.
+
+134. Servlet Methods
+
+Talkable answer:
+doGet() handles HTTP GET requests,
+doPost() handles POST requests,
+init() initializes the servlet,
+destroy() cleans up when the servlet is removed.
+
+Keywords: GET, POST, initialization, cleanup.
+
+135. doGet vs doPost
+
+Talkable answer:
+GET sends data through the URL, good for reading or fetching data.
+POST sends data in the request body, safer for sensitive input and used for submitting forms.
+
+Keywords: URL vs body, read vs submit, sensitive data.
+
+136. What is JSP?
+
+Talkable answer:
+JSP stands for Java Server Pages. It allows us to create dynamic web pages by writing Java code inside HTML. It's mostly used for presentation logic.
+
+Keywords: dynamic pages, Java inside HTML, server-side rendering.
+
+137. JSP Tags
+a) Scriptlet (<% code %>)
+
+Talkable answer:
+Scriptlets let us write raw Java code inside the JSP page.
+
+Keywords: Java code block, server-side execution.
+
+b) Expression (<%= expression %>)
+
+Talkable answer:
+Expressions directly output the result of a Java expression to the webpage.
+
+Keywords: output value, inline result.
+
+c) Declaration (<%! code %>)
+
+Talkable answer:
+Declarations are used to define variables or methods inside the JSP.
+
+Keywords: declare variables/methods.
+
+d) Directive (<%@ directive %>)
+
+Talkable answer:
+Directives control the overall behavior of JSP, like importing packages or including files.
+
+Keywords: page behavior, import, include.
+
+138. What is Spring Boot?
+
+Talkable answer:
+Spring Boot is a lightweight framework built on top of Spring. It makes application development fast using auto-configuration and embedded servers.
+
+Keywords: rapid development, Spring framework, auto-configuration, embedded server.
+
+139. Why Spring Boot?
+
+Talkable answer:
+Spring Boot speeds up development. It provides auto-configuration, comes with embedded servers, removes the need for XML setup, and makes dependencies easier to manage with starters.
+
+Keywords: faster dev, auto-config, no XML, embedded Tomcat, easy dependencies.
+
+140. What is @SpringBootApplication?
+
+Talkable answer:
+@SpringBootApplication marks the main class of a Spring Boot app. It's actually a combination of three annotations:
+
+@Configuration
+
+@EnableAutoConfiguration
+
+@ComponentScan
+
+Keywords: main class, combined annotation, configuration + auto-config + scan.
+
+141. What is Auto-Configuration?
+
+Talkable answer:
+Auto-configuration means Spring Boot automatically configures beans based on the dependencies in the project. It works through @EnableAutoConfiguration.
+
+Keywords: automatic bean setup, dependency-based config, reduces manual configuration.
+
+142. What are Spring Boot Starters?
+
+Talkable answer:
+Starters are predefined dependency bundles for specific purposes. They reduce manual dependency management.
+
+Keywords: predefined dependencies, ready packages, simplifies setup.
+
+Examples:
+
+spring-boot-starter-web
+
+spring-boot-starter-data-jpa
+
+spring-boot-starter-security
+
+143. Spring vs Spring Boot
+
+Talkable answer:
+Spring requires manual XML or Java configuration and needs a separate server for deployment.
+Spring Boot removes all that by giving auto-configuration, embedded servers, and faster setup.
+
+Keywords: Spring – manual config, external server;
+Spring Boot – auto-config, embedded Tomcat, rapid setup.
+
+144. Default Embedded Server in Spring Boot
+
+Talkable answer:
+Spring Boot uses Tomcat as the default embedded server, running on port 8080 unless changed.
+
+Keywords: embedded Tomcat, default port 8080.
+
+145. Purpose of application.properties / application.yml
+
+Talkable answer:
+We use it to configure things like server settings, database details, logging, profiles, etc.
+
+Keywords: server config, DB config, custom settings.
+
+146. What is Spring Boot Actuator?
+
+Talkable answer:
+Actuator exposes production-ready endpoints for monitoring your app. It shows health, metrics, beans, info, and environment.
+
+Keywords: monitoring, health check, metrics, endpoints.
+
+Example endpoints:
+
+/actuator/health
+
+/actuator/info
+
+147. How to connect a database in Spring Boot?
+
+Talkable answer:
+First, add JPA or JDBC dependency.
+Then set DB properties in application.properties.
+Finally, create a repository using JpaRepository or CrudRepository.
+
+Keywords: add dependency, DB config, repository.
+
+148. What is JPA?
+
+Talkable answer:
+JPA is Java Persistence API, introduced in 2006. It defines how Java objects map to database tables.
+From 2019, it became Jakarta Persistence API.
+
+Keywords: ORM, simplifies database interaction, Java object ↔ relational DB.
+
+149. JPA Repository Types
+
+Talkable answer:
+JPA provides interfaces like:
+
+CrudRepository – basic CRUD
+
+JpaRepository – full JPA features
+
+Common methods: save, delete, update, findAll.
+
+Keywords: CRUD, repository layer.
+
+150. What is an API?
+
+Talkable answer:
+API means Application Programming Interface.
+It lets two systems communicate, like login APIs or payment gateway APIs.
+
+Keywords: communication layer, system interaction, external services.
+
+151. Types of API
+
+Talkable answer:
+APIs can be:
+
+Public – open to everyone
+
+Partner – only for partners
+
+Private – used inside an organization
+
+Keywords: access level, internal vs external.
+
+152. What is the Spring Framework?
+
+Talkable answer:
+Spring is an open-source, lightweight framework for building enterprise applications. It supports loose coupling, modularity, and easy testing.
+
+Keywords: lightweight, loose coupling, modular, enterprise ready.
+
+153. Benefits of Spring
+
+Talkable answer:
+Main benefits are loose coupling through DI, modular structure, testability, and easy integration with other technologies.
+
+Keywords: DI, modular, easy testing, flexible.
+
+154. What is Dependency Injection (DI)?
+
+Talkable answer:
+DI is a design pattern where one object is given the dependencies it needs instead of creating them itself.
+
+Keywords: inversion of control, inject dependency, reduces coupling.
+
+155. Types of Dependency Injection
+
+Talkable answer:
+Three common types:
+
+Constructor-based
+
+Setter-based
+
+Field injection
+
+Keywords: constructor, setter, field autowiring.
+
+156. @Bean vs @Component
+
+Talkable answer:
+@Component is used for automatic bean detection during component scanning.
+@Bean is used to manually declare a bean inside a configuration class.
+
+Keywords: @Component – auto scan, @Bean – manual creation.
+
+157. Modules of Spring
+
+Talkable answer:
+Spring has multiple modules like:
+
+Core
+
+Beans
+
+Context
+
+AOP
+
+Spring MVC
+
+Spring JDBC
+
+Keywords: modular architecture, many modules.
+
+158. What is an Open API?
+An Open API is one that can be used by anyone. It's designed to allow third-party developers to interact with a system without needing internal access, enabling greater collaboration and innovation.
+
+159. What is a Partner API?
+A Partner API is meant for business-to-business (B2B) interactions. It's typically used for data exchange between two or more businesses, such as in platforms like MakeMyTrip.
+
+160. What is a Private API?
+A Private API is restricted to internal use within a company. It’s used to enable communication between internal teams or services and isn’t shared with external users.
+
+161. What is a Composite API?
+A Composite API combines multiple APIs to perform a specific task. It's useful for scenarios where different services or data need to be called together for a single request, often used in complex systems.
+
+162. What are Web Services?
+Web services are APIs designed specifically for communication between systems over the internet. They follow specific protocols to enable this interaction.
+
+163. Types of Web Services?
+There are two main types:
+
+SOAP (Simple Object Access Protocol): A protocol for exchanging structured information.
+
+REST (Representational State Transfer): An architectural style that uses HTTP methods to interact with resources.
+
+164. What is a REST API?
+A REST API is an architectural style for building web services that utilize HTTP methods such as GET, POST, PUT, DELETE to interact with resources. It’s widely used for its simplicity and scalability.
+
+165. What does @RestController annotation do?
+The @RestController annotation in Spring marks a class as a REST controller, which means the methods inside it will handle RESTful requests and return data directly to the client, typically in JSON or XML format.
+
+166. What does @RequestMapping annotation do?
+The @RequestMapping annotation maps HTTP requests to specific handler methods, allowing you to control how the application responds to different types of requests (GET, POST, etc.).
+
+167. What does @GetMapping annotation do?
+The @GetMapping annotation is used for handling GET requests. It's typically used to fetch data from the server.
+
+168. What does @PostMapping annotation do?
+The @PostMapping annotation is used to handle POST requests. It’s often used to submit data to the server, such as creating a new record.
+
+169. What does @PutMapping annotation do?
+The @PutMapping annotation is used to handle PUT requests. It's generally used to update existing resources.
+
+170. What does @DeleteMapping annotation do?
+The @DeleteMapping annotation handles DELETE requests. It’s used to remove or delete a resource from the server.
+
+171. What does @PathVariable annotation do?
+The @PathVariable annotation is used to extract values from the URI path in the request. For example, it’s used when you need to retrieve data identified by an ID in the URL.
+
+172. What does @RequestParam annotation do?
+The @RequestParam annotation is used to extract query parameters from the URL. It's commonly used for filtering or sorting data when calling an API.
+
+173. What does @RequestBody annotation do?
+The @RequestBody annotation maps the incoming request body to a Java object, making it easier to work with JSON or XML data in API calls.
+
+174. What does @ResponseBody annotation do?
+The @ResponseBody annotation tells the controller to return the object as a response, converting it into JSON or XML to be sent back to the client.
+
+175. What does @Controller annotation do?
+The @Controller annotation is used to mark a class as a controller in Spring, typically for handling HTML page responses, but combined with @ResponseBody, it can return data directly from REST endpoints.
+
+176. What’s the difference between @Controller and @RestController?
+
+->@Controller: Used for traditional web applications where views like HTML are returned. It's part of the MVC pattern.
+
+->@RestController: Used for REST APIs that return data like JSON or XML. It's more suitable for services that provide data rather than HTML views.
+
+177. How does @RequestBody work?
+
+->@RequestBody is used to bind the HTTP request body to a Java object. It's especially useful for POST and PUT requests where data is sent in the body.
+
+178. How to handle exceptions in Spring?
+
+Exceptions are handled with @ControllerAdvice and @ExceptionHandler. These annotations help manage exceptions globally or locally for specific controllers.
+
+179. What does @ResponseEntity do?
+
+->@ResponseEntity wraps the HTTP response, allowing you to control the response status, headers, and body. It provides more flexibility in response customization.
+
+180. What is @Autowired?
+
+->@Autowired is used to inject dependent beans automatically. This allows Spring to wire the components, services, or repositories that a class needs without manual configuration.
+
+181. What are @Component, @Service, @Repository, and @Controller?
+
+->@Component: Used to define a generic bean in Spring, generally for business logic.
+
+->@Service: A specialized version of @Component used for service-layer beans.
+
+->@Repository: Used for data access layers, typically marking classes that interact with databases.
+
+->@Controller: Part of MVC, used for controllers in web applications to handle user requests.
+
+182. What is @Value annotation used for?
+
+->@Value is used to inject values into Spring beans from external properties, such as from the application.properties file. It can be used to set configuration values in beans.
+
+183. What is Spring Boot DevTools?
+
+Spring Boot DevTools is a set of tools that enhances the development experience. It includes automatic reloading of code changes, live reload, and other productivity improvements.
+
+184. What is Spring Boot Initializer?
+
+Spring Boot Initializer is a web tool used to generate a Spring Boot project with the required dependencies. It helps quickly set up a project with the desired configurations.
+
+185. What is Spring Boot Starter?
+
+Spring Boot Starters are pre-configured templates with commonly used dependencies. These starters help developers quickly set up projects with essential libraries and frameworks.
+
+186. How do you handle transactions in Spring?
+
+Transactions are handled using @Transactional. This ensures that database operations within a method are executed as part of a transaction, providing rollback in case of failure.
+
+187. What is Spring Beans?
+
+Spring Beans are objects managed by the Spring container. They are created, configured, and managed by Spring’s Inversion of Control (IoC) container, responsible for lifecycle management and dependency injection.
+
+188. What is the difference between @Controller and @RestController?
+
+->@Controller: Used for web applications that return views like HTML. It’s typically part of the MVC (Model-View-Controller) architecture.
+
+->@RestController: Used for REST APIs that return data such as JSON or XML. It’s suitable for applications where you only need to return data (not views).
+
+189. What is the role of @RequestBody?
+
+->@RequestBody is used to bind the HTTP request body to a Java object. It is especially useful in POST and PUT requests where data is sent in the body and needs to be mapped to an object for processing.
+
+190. How do you handle exceptions in Spring?
+
+Exceptions can be managed globally using @ControllerAdvice and @ExceptionHandler. These annotations provide a centralized way to handle exceptions thrown by controllers.
+
+191. What does @ResponseEntity do?
+
+@ResponseEntity is used to wrap the response body. It allows you to control the HTTP status code, headers, and the body of the response. It provides more flexibility in returning customized responses.
+
+192. What is the use of @Autowired?
+
+->@Autowired automatically injects dependent beans into a class. This is part of Spring’s Inversion of Control (IoC) mechanism, which makes dependency management more efficient and reduces manual configuration.
+
+193. What are @Component, @Service, @Repository, and @Controller?
+
+->@Component: A generic Spring bean, often used for basic business logic.
+
+->@Service: A specialized version of @Component, used for service layer beans.
+
+->@Repository: A specialized version of @Component, used for DAO (Data Access Object) layer beans.
+
+->@Controller: A specialized version of @Component used in MVC applications to handle web requests.
+
+194. What is @Value used for?
+
+The @Value annotation is used to inject values into Spring beans, often from application.properties. It allows the external configuration of beans such as database URLs or API keys.
+
+195. What is Spring Boot DevTools?
+
+Spring Boot DevTools is a tool that enhances development by providing features like automatic code reload, live reload, and other productivity tools, making development faster and easier.
+
+196. What is Spring Boot Initializer?
+
+Spring Boot Initializer is a web-based tool that allows you to generate Spring Boot projects with specific dependencies. It helps quickly create projects with required configurations.
+
+197. What is Spring Boot Starter?
+
+Spring Boot Starters are pre-configured dependencies that simplify the setup of common frameworks in a Spring Boot application. For example, there are starters for web development, data access, messaging, etc.
+
+198. How do you handle transactions in Spring?
+
+Transactions in Spring are handled using the @Transactional annotation. This ensures that operations within a method are executed within a transaction context, and it provides automatic rollback if something goes wrong.
+
+199. What are Spring Beans?
+
+Spring Beans are objects that are managed by the Spring IoC (Inversion of Control) container. Spring is responsible for creating and managing these beans, including their lifecycle, and injecting dependencies as needed.
+
+200. Constructor vs Setter Injection
+
+Constructor Injection: Dependencies are provided via the constructor. It ensures the bean is fully initialized before it’s used. Ideal for mandatory dependencies that the object cannot function without.
+
+Setter Injection: Dependencies are injected after the object is created, allowing for optional dependencies. It’s less restrictive but may lead to an object being used before it's fully initialized.
+
+201. What is Annotation?
+
+An annotation is metadata that provides additional information to the Spring framework during compile-time and runtime. It's used to configure beans and enable features without the need for XML configuration.
+
+202. Types of Annotations:
+
+Stereotype Annotations: These mark a class as a Spring bean.
+
+->@Component: Generic bean definition.
+
+->@Service: Specialized for service layer.
+
+->@Repository: For data access layer.
+
+->@Controller: For web controllers in MVC.
+
+DI Annotations: Dependency Injection annotations.
+
+->@Autowired: Automatically injects the dependency.
+
+->@Qualifier: Used with @Autowired to specify which bean to inject when there are multiple options.
+
+->@Primary: Makes one bean the default choice when multiple candidates exist.
+
+203. What is Autowiring?
+
+Autowiring allows Spring to automatically inject dependencies into a class without explicitly defining them. Spring determines which bean to inject based on type, name, or constructor.
+
+Modes of Autowiring:
+
+->@Autowired by name: Matches beans by name.
+
+->@Autowired by type: Matches by type.
+
+Constructor: Uses the constructor for injection.
+
+Autodetect: Spring automatically detects the best injection mode.
+
+204. Configuration Annotation
+
+->@Configuration: Marks a class as a source of bean definitions for the application context.
+
+->@Bean: Defines a method that returns a bean that will be managed by the Spring container.
+
+->@ComponentScan: Automatically scans for Spring beans in specified packages.
+
+205. Web and REST Annotations
+
+->@RestController: Combines @Controller and @ResponseBody, simplifying REST API controller creation.
+
+->@RequestMapping: Maps HTTP requests to handler methods of MVC and REST controllers.
+
+->@GetMapping, @PostMapping: Specialized shortcuts for @RequestMapping for GET and POST requests respectively.
+
+->@RequestBody: Binds the HTTP request body to a method parameter.
+
+->@ResponseBody: Binds the return value of a method to the HTTP response body.
+
+206. Microservice Bean Configuration
+
+Beans can be configured in three main ways:
+
+XML configuration: Classic Spring approach, involves defining beans in XML files.
+
+Java-based: Using @Configuration and @Bean annotations for bean definitions.
+
+Annotation-based: Using @Component, @Service, etc., for automatic component scanning.
+
+207. Bean Scope
+
+Singleton: Only one instance of the bean is created and shared by the Spring container.
+
+Prototype: A new instance of the bean is created every time it's requested.
+
+Request: One instance per HTTP request.
+
+Session: One instance per HTTP session.
+
+208. Aspect-Oriented Programming (AOP)
+
+AOP allows you to separate cross-cutting concerns (such as logging, security checks) from the main business logic.
+
+Real-life examples: Logging, Transaction Management, Performance Monitoring, Caching.
+
+209. Bean Wiring
+
+Bean Wiring connects beans together in the Spring container, allowing them to work with each other.
+
+Types of wiring:
+
+Explicit (XML): Beans are defined and wired manually in XML configuration files.
+
+Autowiring (@Autowired): Spring automatically wires beans based on type or name.
+
+210. IOC Container
+
+IOC Container is the core of the Spring framework, responsible for:
+
+Creating objects (beans).
+
+Managing the lifecycle of beans.
+
+Injecting dependencies (via Dependency Injection).
+
+Types of IOC containers:
+
+BeanFactory: Basic container, lightweight, and less commonly used directly.
+
+ApplicationContext: Extends BeanFactory and adds more features, such as event handling and AOP support.
